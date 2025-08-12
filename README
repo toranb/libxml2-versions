@@ -1,0 +1,28 @@
+##Install
+
+chmod +x install.sh
+bash install.sh
+
+##Modify zshrc
+
+export PATH="$HOME/.local/bin:$PATH"
+export PKG_CONFIG_PATH="$HOME/libxml2-local/lib/pkgconfig:$PKG_CONFIG_PATH"
+
+##Test it
+
+cat > test.xml << 'EOF'
+<?xml version="1.0"?>
+<bookstore>
+    <book id="1">
+        <title>Learning XML</title>
+        <author>Erik Ray</author>
+        <price>39.95</price>
+    </book>
+</bookstore>
+EOF
+
+# Validate and pretty-print it
+xmllint --format test.xml
+
+# Test XPath queries
+xmllint --xpath "//book[@id='1']/title/text()" test.xml
